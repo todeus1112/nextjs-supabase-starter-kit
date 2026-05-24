@@ -1,9 +1,9 @@
-"use server"
+"use server";
 
 // Next.js Server Actions: 서버에서만 실행되는 비동기 함수
 // 클라이언트에서 직접 호출 가능하며, 보안적으로 안전
-import { createClient } from "@/lib/supabase/server"
-import type { Profile, ProfileUpdate } from "@/lib/types/database"
+import { createClient } from "@/lib/supabase/server";
+import type { Profile, ProfileUpdate } from "@/lib/types/database";
 
 /**
  * 특정 사용자의 프로필을 조회하는 Server Action
@@ -11,22 +11,22 @@ import type { Profile, ProfileUpdate } from "@/lib/types/database"
  * @returns 프로필 데이터 또는 null
  */
 export async function getProfile(userId: string): Promise<Profile | null> {
-  const supabase = await createClient()
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", userId)
-    .single()
+    .single();
 
   if (error) {
     // 행이 없는 경우(PGRST116)는 정상 상황이므로 null 반환
-    if (error.code === "PGRST116") return null
-    console.error("[getProfile] 오류:", error.message)
-    throw new Error("프로필 조회 중 오류가 발생했습니다.")
+    if (error.code === "PGRST116") return null;
+    console.error("[getProfile] 오류:", error.message);
+    throw new Error("프로필 조회 중 오류가 발생했습니다.");
   }
 
-  return data as Profile
+  return data as Profile;
 }
 
 /**
@@ -37,9 +37,9 @@ export async function getProfile(userId: string): Promise<Profile | null> {
  */
 export async function updateProfile(
   userId: string,
-  updates: ProfileUpdate
+  updates: ProfileUpdate,
 ): Promise<Profile> {
-  const supabase = await createClient()
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("profiles")
@@ -50,12 +50,12 @@ export async function updateProfile(
     })
     .eq("id", userId)
     .select()
-    .single()
+    .single();
 
   if (error) {
-    console.error("[updateProfile] 오류:", error.message)
-    throw new Error("프로필 업데이트 중 오류가 발생했습니다.")
+    console.error("[updateProfile] 오류:", error.message);
+    throw new Error("프로필 업데이트 중 오류가 발생했습니다.");
   }
 
-  return data as Profile
+  return data as Profile;
 }

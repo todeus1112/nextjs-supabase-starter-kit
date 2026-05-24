@@ -1,0 +1,15 @@
+# 의존성 및 빌드 산출물
+node_modules
+.next
+out
+build
+
+# 자동 생성 파일
+next-env.d.ts
+package-lock.json
+
+# 환경 변수
+.env*
+
+# 마크다운(문서는 포맷 강제하지 않음)
+*.md
